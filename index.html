@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NYX: Ecos do Vazio | Pré-registro aberto</title>
+<meta name="description" content="NYX: Ecos do Vazio, o novo jogo online de ação e exploração. Faça o pré-registro e ganhe recompensas exclusivas de lançamento.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#05040d">
+<link rel="preload" href="assets/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/js/lenis.css">
+<style>
+@font-face{font-family:Unbounded;src:url(assets/fonts/unbounded-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Chakra;src:url(assets/fonts/chakra-petch-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Chakra;src:url(assets/fonts/chakra-petch-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--bg:#05040d;--bg2:#0c0a1c;--txt:#ecebff;--mut:#8f8bb5;--vi:#9d5cff;--cy:#38e8ff;--pk:#ff3d9a;--line:rgba(157,92,255,.22);--pad:clamp(18px,5vw,60px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Chakra,system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.02;text-transform:uppercase}
+section{position:relative;overflow-x:clip}
+.wrap{width:min(1220px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}.wi{display:inline-block}
+.kick{display:block;font-size:.8rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cy);font-weight:600}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:17px 30px;font:600 .92rem Chakra;letter-spacing:.18em;text-transform:uppercase;border:0;cursor:pointer;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:filter .3s,background .3s,color .3s}
+.btn-p{background:linear-gradient(90deg,var(--vi),var(--pk));color:#fff}.btn-p:hover{filter:brightness(1.2) drop-shadow(0 0 18px rgba(255,61,154,.6))}
+.btn-g{background:rgba(157,92,255,.12);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line)}.btn-g:hover{background:rgba(157,92,255,.25)}
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s}
+header.scrolled{background:rgba(5,4,13,.75);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Unbounded;font-weight:800;font-size:1.3rem;letter-spacing:.2em}
+.logo span{color:var(--vi)}
+.links{display:flex;gap:30px;font-size:.84rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.links a{transition:color .3s,text-shadow .3s}.links a:hover{color:#fff;text-shadow:0 0 12px var(--vi)}
+.burger{display:none;width:46px;height:46px;background:rgba(157,92,255,.12);border:0;position:relative;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:#fff;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:26px}
+.menu-open .burger span:nth-child(1){transform:translateY(4px) rotate(45deg)}.menu-open .burger span:nth-child(2){transform:translateY(-4px) rotate(-45deg)}
+.mob{position:fixed;inset:0;z-index:45;background:rgba(5,4,13,.97);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:20px;opacity:0;pointer-events:none;transition:opacity .5s}
+.menu-open .mob{opacity:1;pointer-events:auto}
+.mob a{font-family:Unbounded;font-size:1.6rem;text-transform:uppercase;transform:scale(.9);opacity:0;transition:transform .5s,opacity .5s}
+.menu-open .mob a{transform:none;opacity:1}
+.menu-open .mob a:nth-child(2){transition-delay:.07s}.menu-open .mob a:nth-child(3){transition-delay:.14s}.menu-open .mob a:nth-child(4){transition-delay:.21s}
+/* hero */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 0 70px;overflow:hidden}
+#space{position:absolute;inset:0;width:100%;height:100%}
+.hero:after{content:"";position:absolute;inset:0;background:radial-gradient(50% 40% at 50% 45%,rgba(157,92,255,.28),transparent 70%),linear-gradient(transparent 70%,var(--bg));pointer-events:none}
+.hero .in{position:relative;z-index:1}
+.title{font-size:clamp(3.2rem,15vw,11rem);line-height:.9;position:relative;display:inline-block;letter-spacing:.06em;background:linear-gradient(180deg,#fff 20%,#b9a3ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px rgba(157,92,255,.55))}
+.title:before,.title:after{content:attr(data-t);position:absolute;inset:0;background:inherit;-webkit-background-clip:text;background-clip:text}
+.title:before{color:var(--cy);-webkit-text-fill-color:var(--cy);opacity:.6;animation:g1 4s infinite steps(1)}
+.title:after{color:var(--pk);-webkit-text-fill-color:var(--pk);opacity:.6;animation:g2 4s infinite steps(1)}
+@keyframes g1{0%,90%,100%{clip-path:inset(100% 0 0 0);transform:none}91%{clip-path:inset(20% 0 60% 0);transform:translate(-6px,0)}94%{clip-path:inset(60% 0 10% 0);transform:translate(5px,0)}}
+@keyframes g2{0%,92%,100%{clip-path:inset(100% 0 0 0);transform:none}93%{clip-path:inset(40% 0 40% 0);transform:translate(6px,0)}96%{clip-path:inset(5% 0 80% 0);transform:translate(-4px,0)}}
+.subt{font-family:Unbounded;font-size:clamp(.9rem,2.4vw,1.4rem);letter-spacing:.5em;margin:10px 0 22px;color:var(--mut);padding-left:.5em}
+.hero p{max-width:560px;margin:0 auto;color:#c7c3ea}
+.count{display:flex;justify-content:center;gap:clamp(8px,2vw,16px);margin:34px 0 30px}
+.count div{min-width:clamp(64px,14vw,92px);padding:14px 8px;background:rgba(12,10,28,.7);box-shadow:inset 0 0 0 1px var(--line);clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.count b{display:block;font-family:Unbounded;font-size:clamp(1.4rem,4vw,2.3rem);font-variant-numeric:tabular-nums}
+.count small{font-size:.7rem;letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+.reg{display:flex;max-width:520px;margin:0 auto;gap:8px}
+.reg input{flex:1;min-width:0;background:rgba(12,10,28,.8);border:0;box-shadow:inset 0 0 0 1px var(--line);color:#fff;font:inherit;padding:16px 18px;outline:none;clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px);transition:box-shadow .3s}
+.reg input:focus{box-shadow:inset 0 0 0 1px var(--cy)}
+.plat{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:.78rem;letter-spacing:.2em;color:var(--mut);text-transform:uppercase}
+.ok{color:var(--cy);margin-top:14px;min-height:1.4em}
+/* trailer */
+.sec{padding:clamp(80px,12vw,150px) 0}
+.h2{font-size:clamp(2rem,5vw,4rem);margin:14px 0 18px}
+.trailer{position:relative;aspect-ratio:16/9;margin-top:40px;background:radial-gradient(60% 80% at 50% 50%,#2a1460,#0c0a1c);overflow:hidden;clip-path:polygon(24px 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%,0 24px);cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.trailer canvas{position:absolute;inset:0;width:100%;height:100%}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{width:clamp(70px,10vw,110px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:rgba(157,92,255,.2);box-shadow:0 0 0 1px var(--vi),0 0 60px rgba(157,92,255,.6);transition:transform .5s,background .5s}
+.trailer:hover .play span{transform:scale(1.1);background:rgba(157,92,255,.4)}
+.play span:after{content:"";position:absolute;width:clamp(70px,10vw,110px);aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px var(--cy);animation:rp 2s infinite}
+@keyframes rp{to{transform:scale(1.7);opacity:0}}
+.trailer em{position:absolute;left:20px;bottom:16px;font-style:normal;font-size:.75rem;letter-spacing:.24em;color:var(--mut)}
+/* mundo */
+.lore{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,90px);align-items:center}
+.lore p{color:#c7c3ea;margin-bottom:14px;font-size:1.08rem}
+.orb{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin-inline:auto}
+.orb i{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
+.orb i:nth-child(1){inset:12%;border-color:rgba(56,232,255,.35);animation:spin 30s linear infinite;border-style:dashed}
+.orb i:nth-child(2){inset:26%;border-color:rgba(255,61,154,.35);animation:spin 18s linear infinite reverse}
+.orb b{position:absolute;inset:36%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--vi) 35%,#1b0b45 75%);box-shadow:0 0 80px rgba(157,92,255,.8),inset -20px -20px 40px rgba(0,0,0,.6);animation:pulse 5s ease-in-out infinite}
+.orb s{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--cy);box-shadow:0 0 16px var(--cy);top:12%;left:50%;transform-origin:0 calc(38% * 4.4);}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{box-shadow:0 0 120px rgba(157,92,255,1),inset -20px -20px 40px rgba(0,0,0,.6)}}
+/* classes */
+.classes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:44px}
+.cls{position:relative;padding:180px 22px 24px;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(12,10,28,.2),var(--bg2));box-shadow:inset 0 0 0 1px var(--line);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);overflow:hidden;transition:box-shadow .4s}
+.cls:hover{box-shadow:inset 0 0 0 1px var(--c)}
+.cls .em{position:absolute;top:26px;left:50%;width:130px;height:130px;margin-left:-65px;transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s;filter:drop-shadow(0 0 18px var(--c))}
+.cls:hover .em{transform:translateY(-6px) scale(1.06);filter:drop-shadow(0 0 30px var(--c))}
+.cls h3{font-size:1.15rem;color:var(--c)}
+.cls p{color:var(--mut);font-size:.92rem;margin-top:6px}
+.stats{display:grid;gap:6px;margin-top:14px;font-size:.72rem;letter-spacing:.14em;color:var(--mut)}
+.stats div{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px}
+.stats i{height:4px;background:rgba(255,255,255,.08);display:block}.stats i b{display:block;height:100%;background:var(--c)}
+/* roadmap */
+.road{position:relative;margin-top:50px;display:grid;gap:26px;padding-left:34px}
+.road:before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--vi),var(--pk),transparent)}
+.rm{position:relative;padding:20px 24px;background:rgba(12,10,28,.6);box-shadow:inset 0 0 0 1px var(--line);clip-path:polygon(12px 0,100% 0,100% 100%,0 100%,0 12px)}
+.rm:before{content:"";position:absolute;left:-33px;top:24px;width:16px;height:16px;transform:rotate(45deg);background:var(--bg);border:2px solid var(--vi)}
+.rm.done:before{background:var(--vi);box-shadow:0 0 14px var(--vi)}
+.rm small{color:var(--cy);letter-spacing:.2em;font-size:.74rem}
+.rm h3{font-size:1.05rem;margin:6px 0 4px}.rm p{color:var(--mut);font-size:.92rem}
+/* rewards */
+.rewards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.rw{padding:22px;text-align:center;background:rgba(12,10,28,.6);box-shadow:inset 0 0 0 1px var(--line);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.rw b{display:block;font-family:Unbounded;font-size:1.6rem;background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.rw small{color:var(--mut)}
+.bar{height:8px;background:rgba(255,255,255,.06);margin:30px 0 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--vi),var(--pk),var(--cy));transition:width 2s cubic-bezier(.2,.8,.2,1)}
+footer{border-top:1px solid var(--line);padding:50px 0 34px;text-align:center;color:var(--mut);font-size:.88rem}
+footer .social{display:flex;justify-content:center;gap:14px;margin:18px 0}
+footer .social a{width:44px;height:44px;display:grid;place-items:center;background:rgba(157,92,255,.12);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:background .3s}
+footer .social a:hover{background:var(--vi)}
+.previa{font-size:.74rem;opacity:.7;margin-top:10px}
+@media (max-width:980px){.links,.nav>.btn{display:none}.burger{display:block}.lore{grid-template-columns:minmax(0,1fr)}.classes,.rewards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:540px){.classes{grid-template-columns:minmax(0,1fr)}.reg{flex-direction:column}.reg .btn{width:100%}.cls{min-height:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header data-header><div class="wrap nav"><a href="#topo" class="logo">NY<span>X</span></a><nav class="links"><a href="#trailer">Trailer</a><a href="#mundo">Mundo</a><a href="#classes">Classes</a><a href="#roadmap">Roadmap</a></nav><a href="#topo" class="btn btn-p" style="padding:13px 22px">Pré-registro</a><button class="burger" data-menu-btn aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button></div></header>
+<div class="mob"><a href="#trailer">Trailer</a><a href="#mundo">Mundo</a><a href="#classes">Classes</a><a href="#roadmap">Roadmap</a></div>
+
+<main id="topo">
+<section class="hero">
+ <canvas id="space" aria-hidden="true"></canvas>
+ <div class="wrap in">
+  <span class="kick">Pré-registro aberto · Temporada 0</span>
+  <h1 class="title" data-t="NYX" style="margin-top:18px">NYX</h1>
+  <div class="subt">Ecos do Vazio</div>
+  <p class="rv">Um mundo online à beira da escuridão. Forme seu esquadrão, explore fragmentos de realidade e enfrente o Vazio antes que ele engula tudo.</p>
+  <div class="count" id="count"><div><b>00</b><small>dias</small></div><div><b>00</b><small>horas</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>seg</small></div></div>
+  <form class="reg" id="reg"><input type="email" required placeholder="Seu melhor e-mail" aria-label="E-mail"><button class="btn btn-p" data-magnetic>Garantir acesso</button></form>
+  <p class="ok" id="ok"></p>
+  <div class="plat"><span>PC</span><span>·</span><span>PlayStation</span><span>·</span><span>Xbox</span><span>·</span><span>Mobile</span></div>
+ </div>
+</section>
+
+<section class="sec" id="trailer">
+ <div class="wrap">
+  <span class="kick">Trailer oficial</span>
+  <h2 class="h2" data-split>Veja o Vazio despertar</h2>
+  <div class="trailer rv" id="tr"><canvas id="trc"></canvas><div class="play"><span><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5l12 7-12 7z"/></svg></span></div><em>NYX · TRAILER DE ANÚNCIO · 1:42</em></div>
+ </div>
+</section>
+
+<section class="sec" id="mundo" style="padding-top:0">
+ <div class="wrap lore">
+  <div class="orb rv" aria-hidden="true"><i></i><i></i><b></b></div>
+  <div>
+   <span class="kick">O mundo</span>
+   <h2 class="h2" data-split>Quando a noite deixou de acabar</h2>
+   <p class="rv">Há cem anos, o céu se partiu e a Nyx, a última estrela, começou a se apagar. Dos fragmentos caídos surgiram ilhas de realidade flutuando sobre o Vazio.</p>
+   <p class="rv">Você é um Eco: alguém que voltou do Vazio com poderes que ninguém entende. Cada expedição revela mais da verdade, e cada escolha muda o mundo para todos os jogadores.</p>
+   <a href="#classes" class="btn btn-g rv" style="margin-top:10px">Conheça as classes</a>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="classes" style="padding-top:0">
+ <div class="wrap">
+  <span class="kick">Escolha seu Eco</span>
+  <h2 class="h2" data-split>Quatro classes, um esquadrão</h2>
+  <div class="classes" data-stagger>
+   <article class="cls" style="--c:#9d5cff" data-tilt><svg class="em" viewBox="0 0 100 100"><path d="M50 6L90 50 50 94 10 50z" fill="none" stroke="#9d5cff" stroke-width="3"/><path d="M50 24L72 50 50 76 28 50z" fill="#9d5cff" opacity=".35"/><circle cx="50" cy="50" r="8" fill="#fff"/></svg><h3>Arcanista</h3><p>Dobra a luz da Nyx em feixes devastadores.</p><div class="stats"><div>ATAQUE<i><b style="width:90%"></b></i></div><div>DEFESA<i><b style="width:35%"></b></i></div></div></article>
+   <article class="cls" style="--c:#38e8ff" data-tilt><svg class="em" viewBox="0 0 100 100"><path d="M50 8L84 22V52C84 74 68 88 50 94 32 88 16 74 16 52V22z" fill="none" stroke="#38e8ff" stroke-width="3"/><path d="M50 26V76M30 46H70" stroke="#38e8ff" stroke-width="4"/></svg><h3>Sentinela</h3><p>Escudo do esquadrão. Segura a linha contra o Vazio.</p><div class="stats"><div>ATAQUE<i><b style="width:45%"></b></i></div><div>DEFESA<i><b style="width:95%"></b></i></div></div></article>
+   <article class="cls" style="--c:#ff3d9a" data-tilt><svg class="em" viewBox="0 0 100 100"><path d="M20 80L80 20M30 20H80V70" fill="none" stroke="#ff3d9a" stroke-width="4"/><path d="M14 86l12-4-8-8z" fill="#ff3d9a"/></svg><h3>Errante</h3><p>Ágil e letal, atravessa fendas entre as ilhas.</p><div class="stats"><div>ATAQUE<i><b style="width:80%"></b></i></div><div>DEFESA<i><b style="width:40%"></b></i></div></div></article>
+   <article class="cls" style="--c:#7dffb3" data-tilt><svg class="em" viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="none" stroke="#7dffb3" stroke-width="3" stroke-dasharray="6 6"/><path d="M50 30C60 42 60 58 50 70 40 58 40 42 50 30z" fill="#7dffb3" opacity=".6"/></svg><h3>Tecelã</h3><p>Cura aliados e prende inimigos em fios de luz.</p><div class="stats"><div>ATAQUE<i><b style="width:40%"></b></i></div><div>SUPORTE<i><b style="width:95%"></b></i></div></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="roadmap" style="padding-top:0">
+ <div class="wrap">
+  <span class="kick">Roadmap</span>
+  <h2 class="h2" data-split>A jornada até o lançamento</h2>
+  <div class="road" data-stagger>
+   <div class="rm done"><small>CONCLUÍDO</small><h3>Anúncio oficial</h3><p>Revelação do mundo e abertura do pré-registro.</p></div>
+   <div class="rm done"><small>CONCLUÍDO</small><h3>Alpha fechado</h3><p>Testes com a comunidade nos servidores da América do Sul.</p></div>
+   <div class="rm"><small>EM BREVE</small><h3>Beta aberto</h3><p>Todas as classes, modo cooperativo e primeiras ilhas.</p></div>
+   <div class="rm"><small>LANÇAMENTO</small><h3>Temporada 1: Fendas</h3><p>Lançamento global com evento especial para os pré-registrados.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+ <div class="wrap" style="text-align:center">
+  <span class="kick">Recompensas do pré-registro</span>
+  <h2 class="h2" data-split>Quanto mais Ecos, mais prêmios</h2>
+  <div class="bar"><i id="pb"></i></div>
+  <p style="color:var(--mut);font-size:.9rem"><b style="color:#fff" data-count="68420">0</b> de 100.000 pré-registros</p>
+  <div class="rewards" data-stagger>
+   <div class="rw"><b>10K</b><small>Emblema Fundador</small></div>
+   <div class="rw"><b>50K</b><small>Visual “Aurora”</small></div>
+   <div class="rw"><b>100K</b><small>Montaria Eclipse</small></div>
+   <div class="rw"><b>250K</b><small>Ilha exclusiva</small></div>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#topo" class="logo">NY<span>X</span></a><div class="social"><a href="#" aria-label="Discord">D</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="TikTok">♪</a></div><p>© <span id="y"></span> NYX: Ecos do Vazio. Todos os direitos reservados.</p><p class="previa">Prévia de layout: nome, história e artes provisórios até receber o material oficial do jogo.</p></div></footer>
+
+<script src="assets/js/gsap.min.js"></script>
+<script src="assets/js/ScrollTrigger.min.js"></script>
+<script src="assets/js/lenis.min.js"></script>
+<script src="assets/js/core.js"></script>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Campo de estrelas com profundidade e parallax do mouse */
+(()=>{const c=document.getElementById('space'),x=c.getContext('2d');let w,h,st=[],mx=0,my=0;
+ function size(){const d=Math.min(devicePixelRatio,2);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);st=Array.from({length:w<700?160:360},()=>({x:Math.random()*2-1,y:Math.random()*2-1,z:Math.random()}))}
+ size();addEventListener('resize',size);addEventListener('mousemove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+ (function f(){x.clearRect(0,0,w,h);for(const s of st){s.z-=reduce?0:.0016;if(s.z<=.02){s.z=1;s.x=Math.random()*2-1;s.y=Math.random()*2-1}
+  const k=.6/s.z,px=w/2+(s.x*w*.5)*k-mx*40*(1-s.z),py=h/2+(s.y*h*.5)*k-my*40*(1-s.z),r=(1-s.z)*2.2;if(px<0||px>w||py<0||py>h)continue;
+  x.fillStyle=s.z<.3?'#c9b8ff':s.z<.6?'#8f8bb5':'#4b4775';x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+  if(!reduce)requestAnimationFrame(f)})()})();
+/* Trailer: animação de ondas até o vídeo ser inserido */
+(()=>{const c=document.getElementById('trc'),x=c.getContext('2d');let t=0,w,h;function s(){w=c.clientWidth;h=c.clientHeight;c.width=w;c.height=h}s();addEventListener('resize',s);
+ (function f(){t+=.012;x.clearRect(0,0,w,h);for(let i=0;i<7;i++){x.beginPath();for(let X=0;X<=w;X+=8){const Y=h/2+Math.sin(X*.012+t*(1+i*.15)+i)*h*.12*Math.sin(t+i);X?x.lineTo(X,Y+i*10-30):x.moveTo(X,Y)}x.strokeStyle=`hsla(${265+i*12},100%,70%,${.12+i*.05})`;x.lineWidth=1.5;x.stroke()}if(!reduce)requestAnimationFrame(f)})()})();
+document.getElementById('tr').onclick=e=>{e.currentTarget.querySelector('em').textContent='O TRAILER (YOUTUBE) ENTRA AQUI ASSIM QUE FOR ENVIADO'};
+/* Contagem regressiva para o lançamento */
+(()=>{const end=new Date();end.setDate(end.getDate()+47);end.setHours(18,0,0,0);const b=document.querySelectorAll('#count b'),p=n=>String(n).padStart(2,'0');
+ function t(){let s=Math.max(0,(end-new Date())/1000|0);b[0].textContent=p(s/86400|0);b[1].textContent=p(s%86400/3600|0);b[2].textContent=p(s%3600/60|0);b[3].textContent=p(s%60)}t();setInterval(t,1000)})();
+document.getElementById('reg').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent='✦ Pré-registro confirmado! Fique de olho no seu e-mail.';e.target.querySelector('input').value=''};
+new IntersectionObserver((es,o)=>es.forEach(en=>{if(en.isIntersecting){document.getElementById('pb').style.width='68.4%';o.disconnect()}}),{threshold:.5}).observe(document.querySelector('.bar'));
+</script>
+</body>
+</html>
